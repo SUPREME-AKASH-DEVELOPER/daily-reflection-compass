@@ -1,0 +1,702 @@
+{
+  "name": "Daily Reflection Tree",
+  "version": 1,
+  "start": "START",
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Nine questions about today, four flaps each. There are no right answers, and nobody else sees them.",
+      "next": "B1"
+    },
+    {
+      "id": "B1",
+      "type": "bridge",
+      "text": "First, what happened and what you did about it.",
+      "next": "A1_Q1"
+    },
+    {
+      "id": "A1_Q1",
+      "type": "question",
+      "text": "Something didn’t go to plan today. What did you do first?",
+      "options": [
+        {
+          "text": "Looked for a fix",
+          "signals": [
+            "axis1:internal"
+          ]
+        },
+        {
+          "text": "Asked what went wrong",
+          "signals": [
+            "axis1:internal"
+          ]
+        },
+        {
+          "text": "Wondered why it’s always me",
+          "signals": [
+            "axis1:external"
+          ]
+        },
+        {
+          "text": "Waited for it to pass",
+          "signals": [
+            "axis1:external"
+          ]
+        }
+      ],
+      "next": "A1_Q2"
+    },
+    {
+      "id": "A1_Q2",
+      "type": "question",
+      "text": "What shaped today the most?",
+      "options": [
+        {
+          "text": "Choices I made",
+          "signals": [
+            "axis1:internal"
+          ]
+        },
+        {
+          "text": "How I prepared",
+          "signals": [
+            "axis1:internal"
+          ]
+        },
+        {
+          "text": "Other people",
+          "signals": [
+            "axis1:external"
+          ]
+        },
+        {
+          "text": "Plain luck",
+          "signals": [
+            "axis1:external"
+          ]
+        }
+      ],
+      "next": "A1_Q3"
+    },
+    {
+      "id": "A1_Q3",
+      "type": "question",
+      "text": "If today ran again, what would change it?",
+      "options": [
+        {
+          "text": "How I started",
+          "signals": [
+            "axis1:internal"
+          ]
+        },
+        {
+          "text": "What I said",
+          "signals": [
+            "axis1:internal"
+          ]
+        },
+        {
+          "text": "Who I worked with",
+          "signals": [
+            "axis1:external"
+          ]
+        },
+        {
+          "text": "Nothing I could do",
+          "signals": [
+            "axis1:external",
+            "axis1:stuck",
+            "hard"
+          ]
+        }
+      ],
+      "next": "A1_DECIDE"
+    },
+    {
+      "id": "A1_DECIDE",
+      "type": "decision",
+      "rules": [
+        {
+          "when": {
+            "axis1:stuck": {
+              "min": 1
+            }
+          },
+          "next": "A1_R_HARD"
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "min": 3
+            }
+          },
+          "next": "A1_R3"
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "min": 2
+            }
+          },
+          "next": "A1_R2"
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "min": 1
+            }
+          },
+          "next": "A1_R1"
+        }
+      ],
+      "default": "A1_R0"
+    },
+    {
+      "id": "A1_R_HARD",
+      "type": "reflection",
+      "text": "Some days leave very little room to move, and seeing that clearly isn’t giving up. Look for the one small thing that was still yours, even if it was only how you spoke to someone.",
+      "next": "B2"
+    },
+    {
+      "id": "A1_R3",
+      "type": "reflection",
+      "text": "All three answers point to things you did. That’s a strong place to work from. Just check you aren’t carrying something that was never yours.",
+      "next": "B2"
+    },
+    {
+      "id": "A1_R2",
+      "type": "reflection",
+      "text": "Mostly you looked at your own moves first, and once you looked outside. That’s a fair way to read a day. Which of your moves would you repeat tomorrow?",
+      "next": "B2"
+    },
+    {
+      "id": "A1_R1",
+      "type": "reflection",
+      "text": "Today mostly happened around you, though you found one place where you had a say. Start there tomorrow. A foothold is easier to grow than to find.",
+      "next": "B2"
+    },
+    {
+      "id": "A1_R0",
+      "type": "reflection",
+      "text": "Today felt decided by other things: people, timing, luck. Some of that is surely true. Pick the smallest part you could nudge, and leave the rest alone tonight.",
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "bridge",
+      "text": "Next, what you gave and what you hoped for.",
+      "next": "A2_Q1"
+    },
+    {
+      "id": "A2_Q1",
+      "type": "question",
+      "text": "What did you give today?",
+      "options": [
+        {
+          "text": "Time for someone",
+          "signals": [
+            "axis2:contribution"
+          ]
+        },
+        {
+          "text": "Extra care in my work",
+          "signals": [
+            "axis2:contribution"
+          ]
+        },
+        {
+          "text": "What my role asks",
+          "signals": [
+            "axis2:expectation"
+          ]
+        },
+        {
+          "text": "Not much, honestly",
+          "signals": [
+            "axis2:expectation",
+            "axis2:empty",
+            "hard"
+          ]
+        }
+      ],
+      "next": "A2_Q2"
+    },
+    {
+      "id": "A2_Q2",
+      "type": "question",
+      "text": "What’s still on your mind this evening?",
+      "options": [
+        {
+          "text": "Something to finish",
+          "signals": [
+            "axis2:contribution"
+          ]
+        },
+        {
+          "text": "How I could help",
+          "signals": [
+            "axis2:contribution"
+          ]
+        },
+        {
+          "text": "Who didn’t notice",
+          "signals": [
+            "axis2:expectation"
+          ]
+        },
+        {
+          "text": "What I was owed",
+          "signals": [
+            "axis2:expectation"
+          ]
+        }
+      ],
+      "next": "A2_Q3"
+    },
+    {
+      "id": "A2_Q3",
+      "type": "question",
+      "text": "Someone else gets the credit for your work. You feel…",
+      "options": [
+        {
+          "text": "Glad it got done",
+          "signals": [
+            "axis2:contribution"
+          ]
+        },
+        {
+          "text": "Happy for them",
+          "signals": [
+            "axis2:contribution"
+          ]
+        },
+        {
+          "text": "A bit overlooked",
+          "signals": [
+            "axis2:expectation"
+          ]
+        },
+        {
+          "text": "Properly annoyed",
+          "signals": [
+            "axis2:expectation"
+          ]
+        }
+      ],
+      "next": "A2_DECIDE"
+    },
+    {
+      "id": "A2_DECIDE",
+      "type": "decision",
+      "rules": [
+        {
+          "when": {
+            "axis2:empty": {
+              "min": 1
+            }
+          },
+          "next": "A2_R_HARD"
+        },
+        {
+          "when": {
+            "axis2:contribution": {
+              "min": 3
+            }
+          },
+          "next": "A2_R3"
+        },
+        {
+          "when": {
+            "axis2:contribution": {
+              "min": 2
+            }
+          },
+          "next": "A2_R2"
+        },
+        {
+          "when": {
+            "axis2:contribution": {
+              "min": 1
+            }
+          },
+          "next": "A2_R1"
+        }
+      ],
+      "default": "A2_R0"
+    },
+    {
+      "id": "A2_R_HARD",
+      "type": "reflection",
+      "text": "A day when you have little to give isn’t a selfish day. People who give a lot run low. Getting through it counted.",
+      "next": "B3"
+    },
+    {
+      "id": "A2_R3",
+      "type": "reflection",
+      "text": "You kept thinking about what you could add, even without being asked. Somebody’s day went better for it, whether or not they said so.",
+      "next": "B3"
+    },
+    {
+      "id": "A2_R2",
+      "type": "reflection",
+      "text": "You gave freely, and part of you noticed what came back. Both are human. If you’d like a thank-you, it’s fine to tell one person what you did.",
+      "next": "B3"
+    },
+    {
+      "id": "A2_R1",
+      "type": "reflection",
+      "text": "Fairness was on your mind more than giving. That often means something is out of balance. Is there one thing you could ask for plainly, instead of waiting for it to be noticed?",
+      "next": "B3"
+    },
+    {
+      "id": "A2_R0",
+      "type": "reflection",
+      "text": "Today you mostly counted what was missing. That’s tiring to carry. Try one small thing tomorrow that you’d be glad to have done even if nobody sees it.",
+      "next": "B3"
+    },
+    {
+      "id": "B3",
+      "type": "bridge",
+      "text": "Last, who else was in your day.",
+      "next": "A3_Q1"
+    },
+    {
+      "id": "A3_Q1",
+      "type": "question",
+      "text": "Who did you think about most?",
+      "options": [
+        {
+          "text": "Myself",
+          "signals": [
+            "axis3:inward"
+          ]
+        },
+        {
+          "text": "People at home",
+          "signals": [
+            "axis3:outward"
+          ]
+        },
+        {
+          "text": "My team",
+          "signals": [
+            "axis3:outward"
+          ]
+        },
+        {
+          "text": "Who my work is for",
+          "signals": [
+            "axis3:outward"
+          ]
+        }
+      ],
+      "next": "A3_Q2"
+    },
+    {
+      "id": "A3_Q2",
+      "type": "question",
+      "text": "When something had to be decided, whose side did you see?",
+      "options": [
+        {
+          "text": "Mine",
+          "signals": [
+            "axis3:inward"
+          ]
+        },
+        {
+          "text": "Mine, then theirs",
+          "signals": [
+            "axis3:inward"
+          ]
+        },
+        {
+          "text": "Theirs",
+          "signals": [
+            "axis3:outward"
+          ]
+        },
+        {
+          "text": "Everyone’s, I tried",
+          "signals": [
+            "axis3:outward"
+          ]
+        }
+      ],
+      "next": "A3_Q3"
+    },
+    {
+      "id": "A3_Q3",
+      "type": "question",
+      "text": "What would make tomorrow a good day?",
+      "options": [
+        {
+          "text": "A proper rest",
+          "signals": [
+            "axis3:inward",
+            "axis3:tired",
+            "hard"
+          ]
+        },
+        {
+          "text": "Finishing my list",
+          "signals": [
+            "axis3:inward"
+          ]
+        },
+        {
+          "text": "Easing someone’s day",
+          "signals": [
+            "axis3:outward"
+          ]
+        },
+        {
+          "text": "Fixing it for all of us",
+          "signals": [
+            "axis3:outward"
+          ]
+        }
+      ],
+      "next": "A3_DECIDE"
+    },
+    {
+      "id": "A3_DECIDE",
+      "type": "decision",
+      "rules": [
+        {
+          "when": {
+            "axis3:tired": {
+              "min": 1
+            }
+          },
+          "next": "A3_R_HARD"
+        },
+        {
+          "when": {
+            "axis3:outward": {
+              "min": 3
+            }
+          },
+          "next": "A3_R3"
+        },
+        {
+          "when": {
+            "axis3:outward": {
+              "min": 2
+            }
+          },
+          "next": "A3_R2"
+        },
+        {
+          "when": {
+            "axis3:outward": {
+              "min": 1
+            }
+          },
+          "next": "A3_R1"
+        }
+      ],
+      "default": "A3_R0"
+    },
+    {
+      "id": "A3_R_HARD",
+      "type": "reflection",
+      "text": "You’d like rest, and that’s a real answer. Looking after yourself is how you have anything left for others. Can it start tonight?",
+      "next": "B4"
+    },
+    {
+      "id": "A3_R3",
+      "type": "reflection",
+      "text": "Your view reached well past yourself today, to the people around you and beyond. Keep a little of that kindness for you too.",
+      "next": "B4"
+    },
+    {
+      "id": "A3_R2",
+      "type": "reflection",
+      "text": "You held your own view and made room for others. That’s hard on a busy day, and people feel it even when they don’t mention it.",
+      "next": "B4"
+    },
+    {
+      "id": "A3_R1",
+      "type": "reflection",
+      "text": "Most of today was seen from where you stand, with one look over the fence. Tomorrow, try asking one person how the day looks from their side.",
+      "next": "B4"
+    },
+    {
+      "id": "A3_R0",
+      "type": "reflection",
+      "text": "Today was mostly about you, which is sometimes exactly right. When you have more room, one question to someone else can make a day feel bigger.",
+      "next": "B4"
+    },
+    {
+      "id": "B4",
+      "type": "bridge",
+      "text": "That’s all nine. Here’s your day, read back.",
+      "next": "SUMMARY_GATE"
+    },
+    {
+      "id": "SUMMARY_GATE",
+      "type": "decision",
+      "sets": "opener",
+      "rules": [
+        {
+          "when": {
+            "hard": {
+              "min": 2
+            }
+          },
+          "value": "heavy",
+          "next": "SUMMARY"
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "min": 2
+            },
+            "axis2:contribution": {
+              "min": 2
+            },
+            "axis3:outward": {
+              "min": 2
+            }
+          },
+          "value": "open",
+          "next": "SUMMARY"
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "max": 1
+            },
+            "axis2:contribution": {
+              "max": 1
+            },
+            "axis3:outward": {
+              "max": 1
+            }
+          },
+          "value": "inward",
+          "next": "SUMMARY"
+        }
+      ],
+      "value": "mixed",
+      "default": "SUMMARY"
+    },
+    {
+      "id": "SUMMARY",
+      "type": "summary",
+      "openers": {
+        "heavy": "That was a heavy one, and you still stopped to look at it.",
+        "open": "You had your hands on today, and you used them for other people.",
+        "inward": "Today pulled you inward. That tells you something, but it isn’t a verdict.",
+        "mixed": "A mixed day, which is what most days are."
+      },
+      "lines": [
+        {
+          "name": "Agency",
+          "signal": "axis1:internal",
+          "high": "Mostly in your hands",
+          "low": "Mostly outside your control"
+        },
+        {
+          "name": "Orientation",
+          "signal": "axis2:contribution",
+          "high": "Mostly giving",
+          "low": "Mostly hoping for something back"
+        },
+        {
+          "name": "Radius",
+          "signal": "axis3:outward",
+          "high": "Wider than yourself",
+          "low": "Close to yourself"
+        }
+      ],
+      "insights": [
+        {
+          "when": {
+            "axis1:internal": {
+              "min": 2
+            },
+            "axis2:contribution": {
+              "max": 1
+            }
+          },
+          "text": "You took charge of the day and still felt unseen. Telling one person what you did may help more than doing more."
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "max": 1
+            },
+            "axis2:contribution": {
+              "min": 2
+            }
+          },
+          "text": "You gave a lot on a day you didn’t feel in control of. Check that giving isn’t the only way you get a say."
+        },
+        {
+          "when": {
+            "axis2:contribution": {
+              "max": 1
+            },
+            "axis3:outward": {
+              "min": 2
+            }
+          },
+          "text": "You had other people in mind but felt short-changed by them. One honest conversation could settle both."
+        },
+        {
+          "when": {
+            "axis2:contribution": {
+              "min": 2
+            },
+            "axis3:outward": {
+              "max": 1
+            }
+          },
+          "text": "You gave more than you noticed. It shows in what you did, not in what you thought about."
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "min": 2
+            },
+            "axis2:contribution": {
+              "min": 2
+            },
+            "axis3:outward": {
+              "min": 2
+            }
+          },
+          "text": "Nothing pulled against anything else today. Notice what made that possible."
+        },
+        {
+          "when": {
+            "axis1:internal": {
+              "max": 1
+            },
+            "axis2:contribution": {
+              "max": 1
+            },
+            "axis3:outward": {
+              "max": 1
+            }
+          },
+          "text": "When a day happens to you, the world shrinks to your size. It widens again with sleep."
+        }
+      ],
+      "next": "B5"
+    },
+    {
+      "id": "B5",
+      "type": "bridge",
+      "text": "Fold it up and leave it here. Tomorrow gets its own paper.",
+      "next": "END"
+    },
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Good night."
+    }
+  ]
+}
